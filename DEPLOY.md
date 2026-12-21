@@ -1,11 +1,9 @@
-# Deploy Shielded Podium (2 user steps, ~2 minutes)
+# Deploy Shielded Podium
 
-Status 2026-12-16: everything is built and verified; publishing is
-blocked only because the GitHub automation integration cannot create
-repositories (403 `Resource not accessible by integration`) and the
-account has no existing repository to push to. Anonymous no-signup
-hosts expire in 1 hour–7 days — too short for the judging window
-(deadline 2027-01-15), so they were rejected.
+Status 2026-12-21: LIVE. Code: https://github.com/zhouc790-maker/shielded-podium
+App (GitHub Pages, main/root): https://zhouc790-maker.github.io/shielded-podium/
+Anonymous no-signup hosts were rejected (expire in 1 hour–7 days, too
+short for the judging window ending 2027-01-15).
 
 ## Step 1 — user: create the repository
 GitHub → New repository → name `shielded-podium`, **Public**,

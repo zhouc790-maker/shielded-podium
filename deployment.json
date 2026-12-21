@@ -12,7 +12,7 @@
   "verifiedScore": "72560",
   "balanceAfterTBNB": "0.0998379457",
   "deployedAt": "2026-12-16T11:10:56.152Z",
-  "appUrl": null,
+  "appUrl": "https://zhouc790-maker.github.io/shielded-podium/",
   "realWalletE2E": {
     "date": "2026-12-16T13:41:05.434Z",
     "method": "headless Chrome + injected EIP-1193 provider, signing backend = testnet wallet; real app/ UI buttons",
@@ -60,6 +60,6 @@
     "consoleErrors": [],
     "fullRecord": "e2e-real-wallet-result.json"
   },
-  "appUrlStatus": "NOT YET LIVE: GitHub App integration cannot create repositories (403 Resource not accessible by integration, 2026-12-16). Planned: create public repo shielded-podium, push this folder (excluding .secrets/, SUBMISSION.md, screenshots/, dist/, node_modules/), enable GitHub Pages (main, root) -> https://zhouc790-maker.github.io/shielded-podium/ ; CDN mirror https://cdn.statically.io/gh/zhouc790-maker/shielded-podium/main/app/index.html works once the repo exists. Deploy package ready: dist/shielded-podium-site.zip + dist/shielded-podium-single-file.html.",
+  "appUrlStatus": "LIVE since 2026-12-21: GitHub Pages (main, root) at https://zhouc790-maker.github.io/shielded-podium/ ; code at https://github.com/zhouc790-maker/shielded-podium",
   "plannedCodeRepo": "https://github.com/zhouc790-maker/shielded-podium"
 }
