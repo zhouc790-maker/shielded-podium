@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-16T13:41:05.434Z",
+  "network": "BSC testnet",
+  "chainId": 97,
+  "contract": "0xa8E4e51ffabd7866B94b378FADCCc6cDFdE4C58a",
+  "signer": "0x318F75DbAcF10f17b278F0aAb4131fb60A64Bce2",
+  "method": "headless Chrome + injected EIP-1193 provider, signing backend = testnet wallet; real app/ UI buttons",
+  "testRound": "2",
+  "judgeRound": "3",
+  "steps": {
+    "nextRoundToTestRound": {
+      "hash": "0xcbf1567ffd985ea73a204a9482bd782783e79d5ee98fef6d5062bde740ce1047",
+      "block": 148820448,
+      "gasUsed": "84318",
+      "feeTBNB": "0.0000084318",
+      "explorer": "https://testnet.bscscan.com/tx/0xcbf1567ffd985ea73a204a9482bd782783e79d5ee98fef6d5062bde740ce1047"
+    },
+    "commit": {
+      "hash": "0x5d7d7ae8a7a6dcdf5d7965eff41b9b3f52f752a3372b7e5ae9d3d9a24753bf7d",
+      "block": 148820457,
+      "gasUsed": "114810",
+      "feeTBNB": "0.000011481",
+      "explorer": "https://testnet.bscscan.com/tx/0x5d7d7ae8a7a6dcdf5d7965eff41b9b3f52f752a3372b7e5ae9d3d9a24753bf7d"
+    },
+    "registerPayAddressHash": {
+      "hash": "0xd35dde8c10572ecc41bc34da6b9de551649e25598c002eca39fbefaea71f3a5e",
+      "block": 148820472,
+      "gasUsed": "45460",
+      "feeTBNB": "0.000004546",
+      "explorer": "https://testnet.bscscan.com/tx/0xd35dde8c10572ecc41bc34da6b9de551649e25598c002eca39fbefaea71f3a5e"
+    },
+    "openReveal": {
+      "hash": "0x9e9804f0f41bfb572b2a3108f118695475239ffa756b980cd8556d1125db049f",
+      "block": 148820479,
+      "gasUsed": "48957",
+      "feeTBNB": "0.0000048957",
+      "explorer": "https://testnet.bscscan.com/tx/0x9e9804f0f41bfb572b2a3108f118695475239ffa756b980cd8556d1125db049f"
+    },
+    "reveal": {
+      "hash": "0x7d783a5d7637fb12cbdabdb18548007d090915fc8dd75441c9f113adf9543e4e",
+      "block": 148820488,
+      "gasUsed": "58089",
+      "feeTBNB": "0.0000058089",
+      "explorer": "https://testnet.bscscan.com/tx/0x7d783a5d7637fb12cbdabdb18548007d090915fc8dd75441c9f113adf9543e4e"
+    },
+    "attestPayout": {
+      "hash": "0x8a2ce3696c82f051a4ad9c433d47517de7d3557d9c7af8194ca4db9117e385bc",
+      "block": 148820498,
+      "gasUsed": "47908",
+      "feeTBNB": "0.0000047908",
+      "explorer": "https://testnet.bscscan.com/tx/0x8a2ce3696c82f051a4ad9c433d47517de7d3557d9c7af8194ca4db9117e385bc"
+    },
+    "nextRoundForJudges": {
+      "hash": "0x774f06ab6c5aa8148eac968f26ab21f7f7323946aeca1e860c89bd6efa54f360",
+      "block": 148820505,
+      "gasUsed": "84318",
+      "feeTBNB": "0.0000084318",
+      "explorer": "https://testnet.bscscan.com/tx/0x774f06ab6c5aa8148eac968f26ab21f7f7323946aeca1e860c89bd6efa54f360"
+    }
+  },
+  "finalState": {
+    "roundId": "3",
+    "revealOpen": false,
+    "verifiedScoreTestRound": "88123",
+    "attestationTestRound": "0x9e36f4d8746bf30df31d2709af7b04dd27f933fb82f4adb63bc669750962c444"
+  },
+  "balanceBeforeTBNB": "0.0998863317",
+  "balanceAfterTBNB": "0.0998379457",
+  "consoleErrors": []
+}

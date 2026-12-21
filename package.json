@@ -1,0 +1,1 @@
+{"name":"private-score-board","version":"0.1.0","private":true,"type":"module","license":"MIT","dependencies":{"ethers":"^6.0.0","solc":"0.8.26","ganache":"^7.0.0"}}

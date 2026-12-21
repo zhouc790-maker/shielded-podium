@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shielded Podium — private scores, private prizes</title>
+<meta name="description" content="A private-yet-verifiable leaderboard for games and AI-agent competitions on BNB Chain: commit–reveal scores on BSC testnet, shielded prize payouts via AnomaPay. Live contract, no wallet needed to look.">
+<meta property="og:title" content="Shielded Podium — private scores, private prizes">
+<meta property="og:description" content="Commit–reveal leaderboard on BSC testnet with shielded AnomaPay prize payouts. Built by muse.buQ for the BNB Chain Privacy Hackathon.">
+<meta property="og:type" content="website">
+<style>
+  :root{--bg:#0b0e14;--card:#141a26;--ink:#e8ecf4;--mut:#93a0b8;--acc:#f0b90b;--ok:#2ebd85;--err:#f6465d;--line:#232c40}
+  *{box-sizing:border-box} body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(820px 460px at 88% -8%, rgba(240,185,11,.14), transparent 60%),
+      radial-gradient(700px 520px at -10% 30%, rgba(46,189,133,.07), transparent 55%),
+      radial-gradient(600px 400px at 50% 115%, rgba(240,185,11,.06), transparent 60%),
+      var(--bg)}
+  main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:42px;margin:0 0 6px;letter-spacing:-.01em;line-height:1.05}
+  h1 span{background:linear-gradient(92deg,#f0b90b,#ffd95e 55%,#f0b90b);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  h3{margin:4px 0 10px}
+  .sub{color:var(--mut);margin:0 0 22px}
+  .card{background:linear-gradient(180deg,#171e2d,#121826);border:1px solid var(--line);
+    border-radius:16px;padding:18px;margin:14px 0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 38px rgba(0,0,0,.32)}
+  button{background:var(--acc);color:#111;border:0;border-radius:9px;padding:9px 16px;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input{background:#0b0e14;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:150px;max-width:100%}
+  p,li,td{overflow-wrap:anywhere}
+  input.wide{width:min(420px,100%)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--mut);font-weight:600} .mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+  .pill{display:inline-block;padding:1px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:12px}
+  .pill.live{color:var(--ok);border-color:var(--ok)}
+  .ok{color:var(--ok)} .err{color:var(--err)} .mut{color:var(--mut)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .step{background:#0b0e14;border:1px solid var(--line);border-radius:11px;padding:12px}
+  .step b{color:var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .stat{background:#0b0e14;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .stat .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:17px;font-weight:600;word-break:break-word}
+  a{color:var(--acc)}
+  ul#txLog{margin:8px 0 0;padding-left:18px;font-size:14px}
+  .subbox{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+  /* ---- hero: the shielded podium (visual memory point) ---- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;margin:6px 0 4px}
+  @media (max-width:680px){.hero{grid-template-columns:1fr} h1{font-size:34px}
+    table{font-size:12.5px} th,td{padding:6px 5px} .mono{font-size:11px}}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:99px;
+    padding:3px 11px;color:var(--mut);background:rgba(20,26,38,.7)}
+  .badge b{color:var(--acc)} .badge .dot{display:inline-block;width:7px;height:7px;border-radius:99px;
+    background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok)}
+  .podium{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;
+    padding:64px 6px 0;min-height:252px}
+  .podium::before{content:"";position:absolute;inset:auto 4% -6px 4%;height:70px;border-radius:50%;
+    background:radial-gradient(50% 100% at 50% 0,rgba(240,185,11,.28),transparent 70%);filter:blur(6px)}
+  .col{position:relative;width:29%;text-align:center}
+  .col .who{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em}
+  .col .score{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0}
+  .col .score .blur{filter:blur(3.6px);color:var(--acc);user-select:none}
+  .col .hash{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--mut);
+    border:1px solid var(--line);border-radius:7px;padding:2px 4px;margin:4px 0 8px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(11,14,20,.75)}
+  .col .block{border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;
+    display:flex;align-items:flex-start;justify-content:center;padding-top:10px;
+    font-size:30px;font-weight:900;color:rgba(232,236,244,.92);
+    background:linear-gradient(180deg,#232d44,#141a26)}
+  .col.p1 .block{height:118px;background:linear-gradient(180deg,#8a6a08,#3a2f08 70%,#241d05);
+    border-color:rgba(240,185,11,.55);color:#ffd95e;box-shadow:0 -8px 34px rgba(240,185,11,.22)}
+  .col.p2 .block{height:90px} .col.p3 .block{height:76px}
+  .col.p3 .prize{font-size:9.5px;padding:2px 6px}
+  .col .prize{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;font-size:10.5px;
+    font-weight:800;letter-spacing:.05em;color:#0b0e14;background:var(--ok);
+    border-radius:99px;padding:2px 8px;white-space:nowrap}
+  .shield{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:58px;height:58px;
+    animation:floaty 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 20px rgba(240,185,11,.45))}
+  @keyframes floaty{50%{transform:translateX(-50%) translateY(-7px)}}
+  .shield-ring{position:absolute;top:-6px;left:50%;width:74px;height:74px;margin-left:-37px;
+    border:1.5px solid rgba(240,185,11,.5);border-radius:50%;animation:ringpulse 2.6s ease-out infinite}
+  @keyframes ringpulse{0%{transform:scale(.72);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.shield,.shield-ring{animation:none}}
+  .podium-cap{text-align:center;color:var(--mut);font-size:12.5px;margin:8px 0 0}
+  /* ---- demo stepper ---- */
+  .stepper{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:0;list-style:none}
+  .stepper li{flex:1;min-width:150px;border:1px solid var(--line);border-radius:11px;
+    padding:8px 11px;font-size:13px;color:var(--mut);background:#0b0e14;transition:all .25s}
+  .stepper li b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .stepper li.active{border-color:var(--acc);color:var(--ink);box-shadow:0 0 0 1px rgba(240,185,11,.35),0 6px 18px rgba(240,185,11,.12)}
+  .stepper li.active b{color:var(--acc)}
+  .stepper li.done{border-color:rgba(46,189,133,.55);color:var(--ink)}
+  .stepper li.done b{color:var(--ok)}
+  tr.winner td{background:rgba(240,185,11,.07);font-weight:600}
+  .tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:99px;padding:1px 8px;vertical-align:1px}
+  .tag.pub{border:1px solid var(--line);color:var(--mut)}
+  .tag.sh{border:1px solid rgba(46,189,133,.6);color:var(--ok)}
+  .failsoft{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(240,185,11,.45);
+    background:rgba(240,185,11,.07);border-radius:11px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+  .failsoft b{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Shielded <span>Podium</span></h1>
+      <p class="sub">Private scores, private prizes — a leaderboard for games &amp; AI-agent
+      competitions on BNB Chain, with shielded prize payouts via <b>AnomaPay</b>.
+      Built by muse.buQ for the BNB Chain Privacy Hackathon (AnomaPay track).</p>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>Live on <b>BSC testnet · chain 97</b></span>
+        <span class="badge">Commit → Reveal → <b>Shielded payout</b></span>
+        <span class="badge">No wallet needed to look</span>
+      </div>
+    </div>
+    <div>
+      <div class="podium" aria-label="Illustration: three winners on a podium, scores blurred, prizes shielded">
+        <div class="shield-ring"></div>
+        <svg class="shield" viewBox="0 0 64 64" role="img" aria-label="Shield">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd95e"/><stop offset="1" stop-color="#c9930a"/>
+          </linearGradient></defs>
+          <path d="M32 3 L55 11 V30 C55 45 45 55 32 61 C19 55 9 45 9 30 V11 Z"
+            fill="url(#sg)" stroke="#8a6a08" stroke-width="2"/>
+          <path d="M21 32 l8 8 l15 -17" fill="none" stroke="#141a26" stroke-width="5.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="col p2"><div class="who">AGENT-ALPHA</div>
+          <div class="score">61,<span class="blur">200</span></div>
+          <div class="hash">0x8f3a…c41d</div>
+          <div class="block">2<span class="prize">SHIELDED</span></div></div>
+        <div class="col p1"><div class="who">YOU?</div>
+          <div class="score">72,<span class="blur">560</span></div>
+          <div class="hash">0x2b7e…9a05</div>
+          <div class="block">1<span class="prize">SHIELDED</span></div></div>
+        <div class="col p3"><div class="who">AGENT-BETA</div>
+          <div class="score">48,<span class="blur">900</span></div>
+          <div class="hash">0xd104…77be</div>
+          <div class="block">3<span class="prize">SHIELDED</span></div></div>
+      </div>
+      <p class="podium-cap">Ranking provable on-chain. Scores hidden until reveal.
+      Prize amounts &amp; recipients never public.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="steps">
+      <div class="step"><b>1 · Commit</b><br>During the round you publish only a hash of your score. Nobody can copy or front-run it.</div>
+      <div class="step"><b>2 · Reveal</b><br>After the round you reveal score + salt. The contract verifies — ranking is provable.</div>
+      <div class="step"><b>3 · Get paid privately</b><br>Prizes are sent as shielded AnomaPay transfers. Amounts and recipients stay off the public record.</div>
+    </div>
+  </div>
+
+  <div class="card" id="liveCard">
+    <h3>Live on BSC testnet <span class="pill live">real contract · chain 97</span></h3>
+    <p class="mut">Contract <a id="contractLink" target="_blank" rel="noopener" class="mono" href="https://testnet.bscscan.com/address/0xa8E4e51ffabd7866B94b378FADCCc6cDFdE4C58a">0xa8E4e51ffabd7866B94b378FADCCc6cDFdE4C58a</a>
+    on <a target="_blank" rel="noopener" href="https://testnet.bscscan.com">testnet.bscscan.com</a>.
+    State below is read live via public RPC — no wallet needed to look.
+    Connect MetaMask to send real commit / reveal transactions (testnet tBNB gas only, no real funds).</p>
+
+    <div class="grid">
+      <div class="stat"><div class="k">Round</div><div class="v" id="stRound">…</div></div>
+      <div class="stat"><div class="k">Reveal phase</div><div class="v" id="stReveal">…</div></div>
+      <div class="stat"><div class="k">Prize tiers</div><div class="v" id="stTiers">…</div></div>
+      <div class="stat"><div class="k">Players committed</div><div class="v" id="stPlayers">…</div></div>
+      <div class="stat"><div class="k">Organizer (owner)</div><div class="v" id="stOwner">…</div></div>
+      <div class="stat"><div class="k">Payout attestation</div><div class="v mono" id="stAttest">…</div></div>
+    </div>
+
+    <div class="row">
+      <button id="connectBtn">Connect MetaMask</button>
+      <button id="refreshBtn" class="ghost">Refresh live state</button>
+    </div>
+    <p class="mut">Need testnet gas? Get free tBNB from the
+    <a target="_blank" rel="noopener" href="https://testnet.bnbchain.org/faucet-smart">official BSC testnet faucet</a>
+    (it asks your address to hold a little BNB on BSC mainnet as an anti-bot check;
+    third-party faucets such as QuickNode/thirdweb also work). Testnet only — never send real funds here.</p>
+    <p id="walletState" class="mut"></p>
+    <p id="phaseHint" class="mut"></p>
+    <p id="myEntry" class="mut"></p>
+    <p id="liveStatus" class="mut"></p>
+
+    <div class="subbox">
+      <div class="row">
+        <input id="liveScore" type="number" min="0" placeholder="your score" value="72560">
+        <button id="liveCommitBtn" disabled>Commit on-chain</button>
+        <button id="liveRevealBtn" class="ghost" disabled>Reveal on-chain</button>
+      </div>
+      <div class="row">
+        <input id="liveSalt" class="wide mono" placeholder="salt (auto-generated at commit, saved in this browser — back it up!)">
+      </div>
+      <p class="mut">Commit publishes only <span class="mono">keccak256(score, salt, you)</span> —
+      the hash is cross-checked against the contract's <span class="mono">commitmentFor()</span>
+      before sending. Keep score + salt secret until reveal; losing the salt means the
+      score cannot be verified.</p>
+    </div>
+
+    <div class="subbox">
+      <div class="row">
+        <input id="payAddress" class="wide" placeholder="your AnomaPay Pay Address (only its hash goes on-chain)">
+        <button id="registerPayBtn" class="ghost" disabled>Register Pay Address hash</button>
+      </div>
+      <div class="failsoft"><span aria-hidden="true">⚠</span><span><b>AnomaPay status — honest label:</b>
+      shielded payout execution is integrated against the documented SDK surface but
+      <b>fails soft</b> until backend credentials are granted (asking at the
+      2026-12-22 hackathon office hours). Nothing on this page can move funds.</span></div>
+      <p class="mut">Winners share the Pay Address itself with the organizer off-chain;
+      the contract stores only <span class="mono">keccak256(payAddress)</span>. Shielded payout
+      execution lives in <span class="mono">anomapay.js</span> and fails soft until AnomaPay
+      backend access is granted — no funds move from this page.</p>
+    </div>
+
+    <div class="subbox" id="ownerBox" style="display:none">
+      <p class="mut"><b>Organizer controls</b> (visible because the connected wallet owns the contract)</p>
+      <div class="row">
+        <button id="openRevealBtn" disabled>Open reveal</button>
+        <input id="attestInput" class="wide" placeholder="payout batch descriptor or 0x… attestation hash">
+        <button id="attestBtn" class="ghost" disabled>Attest payout</button>
+      </div>
+      <div class="row">
+        <input id="tiersInput" value="5000,3000,2000" placeholder="tiers bps, sum 10000">
+        <button id="nextRoundBtn" class="ghost" disabled>Start next round</button>
+      </div>
+    </div>
+
+    <ul id="txLog"></ul>
+  </div>
+
+  <div class="card">
+    <h3>Try the demo round <span class="pill">local simulation · no wallet needed</span></h3>
+    <p class="mut">No wallet or no tBNB? This demo simulates the same commit–reveal
+    flow locally in your browser (SHA-256 stand-in for the contract's keccak256).
+    The live card above is the real thing on BSC testnet.</p>
+    <ol class="stepper" id="demoStepper">
+      <li id="demoStep1" class="active"><b>Step 1 · Commit</b>Your score becomes a hash. Only the hash is public.</li>
+      <li id="demoStep2"><b>Step 2 · Reveal</b>Scores open and verify against the hashes.</li>
+      <li id="demoStep3"><b>Step 3 · Shielded payout</b>Prizes paid privately; attestation anchored.</li>
+    </ol>
+    <div class="row">
+      <input id="name" placeholder="player name" value="you">
+      <input id="score" type="number" placeholder="your score" value="72560">
+      <button id="commitBtn">Commit score</button>
+      <button id="revealBtn" class="ghost" disabled>Open reveal &amp; reveal all</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+    <p id="status" class="mut"></p>
+    <table><thead><tr><th>Player</th><th>Commitment (public)</th><th>Score</th><th>Prize</th></tr></thead>
+    <tbody id="board"></tbody></table>
+    <p class="mut" id="attest"></p>
+  </div>
+
+  <div class="card">
+    <h3>Who sees what?</h3>
+    <table>
+      <thead><tr><th></th><th>Public leaderboard</th><th>Shielded Podium</th></tr></thead>
+      <tbody>
+        <tr><td>Scores during round</td><td><span class="tag pub">PUBLIC</span> Everyone — copyable</td><td class="ok"><span class="tag sh">SHIELDED</span> Only you (hash on-chain)</td></tr>
+        <tr><td>Final ranking</td><td><span class="tag pub">PUBLIC</span></td><td><span class="tag pub">PUBLIC</span> &amp; contract-verified</td></tr>
+        <tr><td>Prize amounts</td><td><span class="tag pub">PUBLIC</span> Everyone, forever</td><td class="ok"><span class="tag sh">SHIELDED</span> via AnomaPay</td></tr>
+        <tr><td>Winner ↔ wallet link</td><td><span class="tag pub">PUBLIC</span> Permanent</td><td class="ok"><span class="tag sh">SHIELDED</span> Only a Pay Address hash on-chain</td></tr>
+        <tr><td>Proving operator</td><td>—</td><td>Sees payout witness temporarily, never spend authority (disclosed)</td></tr>
+      </tbody>
+    </table>
+    <p class="mut">Rules anyone can verify: commitments, reveals, prize tiers and the
+    payout attestation hash are public on-chain. The money moves inside
+    AnomaPay's shielded pool; the contract anchors the rules, never custodies funds.</p>
+  </div>
+</main>
+<script src="wallet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

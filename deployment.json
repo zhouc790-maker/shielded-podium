@@ -1,0 +1,65 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "contract": "0xa8E4e51ffabd7866B94b378FADCCc6cDFdE4C58a",
+  "explorer": "https://testnet.bscscan.com/address/0xa8E4e51ffabd7866B94b378FADCCc6cDFdE4C58a",
+  "deployer": "0x318F75DbAcF10f17b278F0aAb4131fb60A64Bce2",
+  "deployTx": "0xaf67ca9794c6734ca93dfd0287af6857486153a5d3423e90bc09c645868873e2",
+  "commitTx": "0x0c6ba44bf5a175256a8c4cb23ec17a3cbaa86fd1e038c4a567cf5f6f08b3d681",
+  "openRevealTx": "0x0459956107f96ba9602091538076a18d63140a3da9475144859e05534036b944",
+  "revealTx": "0x1343f37baa5c8083fb7965e9831632ff0826bcceced905c29d9e35c68732a2a6",
+  "attestTx": "0x789538f5f0e870262614bd7dd7dd16e26ca41322d43f502b4806eabe61d20af8",
+  "verifiedScore": "72560",
+  "balanceAfterTBNB": "0.0998379457",
+  "deployedAt": "2026-12-16T11:10:56.152Z",
+  "appUrl": null,
+  "realWalletE2E": {
+    "date": "2026-12-16T13:41:05.434Z",
+    "method": "headless Chrome + injected EIP-1193 provider, signing backend = testnet wallet; real app/ UI buttons",
+    "testRound": "2",
+    "judgeRound": "3",
+    "verifiedScoreTestRound": "88123",
+    "txs": {
+      "nextRoundToTestRound": {
+        "hash": "0xcbf1567ffd985ea73a204a9482bd782783e79d5ee98fef6d5062bde740ce1047",
+        "block": 148820448,
+        "gasUsed": "84318"
+      },
+      "commit": {
+        "hash": "0x5d7d7ae8a7a6dcdf5d7965eff41b9b3f52f752a3372b7e5ae9d3d9a24753bf7d",
+        "block": 148820457,
+        "gasUsed": "114810"
+      },
+      "registerPayAddressHash": {
+        "hash": "0xd35dde8c10572ecc41bc34da6b9de551649e25598c002eca39fbefaea71f3a5e",
+        "block": 148820472,
+        "gasUsed": "45460"
+      },
+      "openReveal": {
+        "hash": "0x9e9804f0f41bfb572b2a3108f118695475239ffa756b980cd8556d1125db049f",
+        "block": 148820479,
+        "gasUsed": "48957"
+      },
+      "reveal": {
+        "hash": "0x7d783a5d7637fb12cbdabdb18548007d090915fc8dd75441c9f113adf9543e4e",
+        "block": 148820488,
+        "gasUsed": "58089"
+      },
+      "attestPayout": {
+        "hash": "0x8a2ce3696c82f051a4ad9c433d47517de7d3557d9c7af8194ca4db9117e385bc",
+        "block": 148820498,
+        "gasUsed": "47908"
+      },
+      "nextRoundForJudges": {
+        "hash": "0x774f06ab6c5aa8148eac968f26ab21f7f7323946aeca1e860c89bd6efa54f360",
+        "block": 148820505,
+        "gasUsed": "84318"
+      }
+    },
+    "balanceAfterTBNB": "0.0998379457",
+    "consoleErrors": [],
+    "fullRecord": "e2e-real-wallet-result.json"
+  },
+  "appUrlStatus": "NOT YET LIVE: GitHub App integration cannot create repositories (403 Resource not accessible by integration, 2026-12-16). Planned: create public repo shielded-podium, push this folder (excluding .secrets/, SUBMISSION.md, screenshots/, dist/, node_modules/), enable GitHub Pages (main, root) -> https://zhouc790-maker.github.io/shielded-podium/ ; CDN mirror https://cdn.statically.io/gh/zhouc790-maker/shielded-podium/main/app/index.html works once the repo exists. Deploy package ready: dist/shielded-podium-site.zip + dist/shielded-podium-single-file.html.",
+  "plannedCodeRepo": "https://github.com/zhouc790-maker/shielded-podium"
+}
