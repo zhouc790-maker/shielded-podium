@@ -1,1 +1,19 @@
-{"name":"private-score-board","version":"0.1.0","private":true,"type":"module","license":"MIT","dependencies":{"ethers":"^6.0.0","solc":"0.8.26","ganache":"^7.0.0"}}
+{
+  "name": "private-score-board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:identity": "esbuild scripts/anoma-identity-entry.mjs --bundle --format=iife --platform=browser --minify --banner:js=\"/* Shielded Podium identity bundle: @anomaorg/anoma-app-sdk@2.0.1 (Apache-2.0, github.com/anoma/anoma-app-sdk) identity surface only. Rebuild: npm run build:identity */\" --outfile=app/anoma-identity.bundle.js"
+  },
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "2.0.1",
+    "ethers": "^6.0.0",
+    "ganache": "^7.0.0",
+    "solc": "0.8.26"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

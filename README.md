@@ -100,9 +100,18 @@ contract for real, not just in simulation:
   `nextRound`. Hand-rolled Keccak-256 + ABI encoding (no SDK), preflight
   `eth_call` simulation with decoded revert reasons, BscScan tx links,
   confirmation polling, wrong-network and rejection handling.
+- **AnomaPay identity — live (2026-12-29)** — "Generate my Pay Address"
+  creates a real keyring + Pay Address in-browser with the official
+  `@anomaorg/anoma-app-sdk@2.0.1` (bundled identity surface in
+  `app/anoma-identity.bundle.js`, rebuild with `npm run build:identity`),
+  validates it (`isValidPayAddress` + decode/re-encode round-trip) and
+  fills the `registerPayAddressHash` input; only the hash goes on-chain.
+  The keyring is kept only in tab `sessionStorage` with a backup-download
+  button and explicit private-key warnings.
 - **Demo fallback** — the local simulated round stays playable with no
-  wallet or tBNB; AnomaPay shielded payouts (`app/anomapay.js`) remain
-  fail-soft until backend access is granted.
+  wallet or tBNB; AnomaPay shielded **settlement** (`app/anomapay.js`)
+  remains simulated / fail-soft until backend credentials are issued
+  by Heliax (requested, not yet received). No funds move in the demo.
 
 Verify the hand-rolled encoding against ethers + the live contract
 (read-only, sends nothing): `node scripts/verify-frontend-encoding.mjs`
@@ -151,7 +160,9 @@ Verify the hand-rolled encoding against ethers + the live contract
 - Judge-path polish in the same pass: phase-aware commit/reveal buttons
   with a phase hint, faucet guidance for tBNB, share meta tags, mobile
   overflow fix.
-- Still pending (honest list): AnomaPay backend credentials
-  (2026-12-22 office hours) so shielded payout execution remains
-  fail-soft; HackQuest registration/submission, X intro post and video
-  pitch not yet done (deadline 2027-01-15).
+- Still pending (honest list): AnomaPay backend credentials (issued by
+  Heliax, requested, not yet received) so shielded settlement execution
+  remains simulated / fail-soft — identity generation above is live;
+  HackQuest registration/submission and video pitch not yet done, intro
+  post moves from X (account frozen/retired 2026-12-26) to Threads
+  (deadline 2027-01-15).

@@ -1,8 +1,9 @@
 # Shielded Podium app
 
-Static single-page app, no build step and no runtime dependencies: serve
-this folder with any static host (`python3 -m http.server` locally) or
-deploy as-is.
+Static single-page app, no runtime dependencies to serve: deploy this
+folder as-is with any static host (`python3 -m http.server` locally).
+The one prebuilt asset is `anoma-identity.bundle.js` (official Anoma SDK
+identity surface, source entry `../scripts/anoma-identity-entry.mjs`).
 
 - `index.html` — page shell: live contract card, playable demo round,
   "Who sees what" privacy explainer.
@@ -26,12 +27,20 @@ deploy as-is.
     and contract reverts all surface as readable messages.
 - `app.js` — local demo round (simulation of the commit–reveal flow),
   kept as the no-wallet / no-tBNB fallback.
-- `anomapay.js` — AnomaPay integration module (official
-  `@anomaorg/anoma-app-sdk`): keyring → Pay Address → indexer registration →
-  multi-receiver shielded payout. Live execution needs Anoma Pay backend
-  access (credentials via Heliax; hackathon office hours 2026-12-22).
-  Until then it fails soft; the on-chain Pay Address *hash* registration
-  above already works for real.
+- `anoma-identity.bundle.js` + `identity.js` — **live AnomaPay identity
+  layer** (2026-12-29): official `@anomaorg/anoma-app-sdk@2.0.1` identity
+  surface bundled for the browser (rebuild from repo root:
+  `npm run build:identity`). "Generate my Pay Address" creates a keyring,
+  encodes + validates the Pay Address (`isValidPayAddress`, decode/
+  re-encode round-trip) and fills the `registerPayAddressHash` input.
+  Keyring JSON lives only in tab `sessionStorage` with a backup download;
+  it is never sent anywhere or put on-chain.
+- `anomapay.js` — AnomaPay settlement module: indexer registration →
+  multi-receiver shielded payout. Live settlement execution needs Anoma
+  Pay backend access (credentials issued by Heliax, requested, not yet
+  received); until then it is simulated / fails soft and no funds move.
+  Identity generation above and the on-chain Pay Address *hash*
+  registration already work for real.
 
 ## Verify the frontend encoding (read-only, no gas)
 

@@ -2,11 +2,17 @@
 // Follows docs.anoma.net "Build a Simple App" / "Transfers" with the
 // official SDK (@anomaorg/anoma-app-sdk, BSC supported).
 //
-// Status: integration code complete against the documented API surface.
-// Live execution needs Anoma Pay backend/indexer access — the docs say to
-// contact Heliax for credentials; hackathon office hours (2026-12-22) is
-// the planned ask. Until then every function fails soft with a clear
-// message and the app stays in demo mode. No real funds are touched here.
+// Status (2026-12-29): IDENTITY layer is LIVE in the app —
+// anoma-identity.bundle.js bundles the official SDK identity surface
+// (@anomaorg/anoma-app-sdk@2.0.1: createUserKeyring /
+// extractUserPublicKeys / encodePayAddress / isValidPayAddress /
+// decodePayAddress), identity.js generates + validates a real Pay
+// Address in-browser and fills the registerPayAddressHash input.
+// SETTLEMENT execution below still needs Anoma Pay backend/indexer
+// access — credentials are issued by Heliax, requested but not yet
+// received. Until then payWinners() fails soft / simulated with a
+// clear message. No real funds are touched here, and nothing in
+// this file implies production settlement is connected.
 
 export const ANOMAPAY_CONFIG = {
   backendUrl: "https://backend.anoma.money",
@@ -46,7 +52,11 @@ export async function createPayAddress() {
 }
 
 export function isValidPayAddress(addr) {
-  return typeof addr === "string" && addr.length > 20; // SDK check when loaded
+  // Prefer the bundled official SDK check when the page loaded it.
+  if (typeof window !== "undefined" && window.AnomaIdentity) {
+    try { return window.AnomaIdentity.isValidPayAddress(addr); } catch { return false; }
+  }
+  return typeof addr === "string" && addr.length > 20;
 }
 
 /**

@@ -202,18 +202,32 @@
     </div>
 
     <div class="subbox">
+      <p class="mut"><b>Shielded payout identity — live.</b> Generate a real
+      AnomaPay Pay Address in your browser with the official
+      <span class="mono">@anomaorg/anoma-app-sdk</span> v2.0.1
+      (keyring + Pay Address encoding + validation, all local).
+      It fills the box below; registering puts only its hash on-chain.</p>
+      <div class="row">
+        <button id="generatePayBtn">Generate my Pay Address (Anoma SDK)</button>
+        <button id="downloadKeyringBtn" class="ghost" disabled>Download keyring backup</button>
+      </div>
       <div class="row">
         <input id="payAddress" class="wide" placeholder="your AnomaPay Pay Address (only its hash goes on-chain)">
         <button id="registerPayBtn" class="ghost" disabled>Register Pay Address hash</button>
       </div>
+      <p id="identityStatus" class="mut"></p>
       <div class="failsoft"><span aria-hidden="true">⚠</span><span><b>AnomaPay status — honest label:</b>
-      shielded payout execution is integrated against the documented SDK surface but
-      <b>fails soft</b> until backend credentials are granted (asking at the
-      2026-12-22 hackathon office hours). Nothing on this page can move funds.</span></div>
+      Pay Address <b>identity generation/validation above is live</b> (official SDK, in-browser).
+      Shielded <b>settlement execution is simulated / fails soft</b> until AnomaPay
+      backend credentials are issued by Heliax (requested, not yet received).
+      Nothing on this page can move funds, and the attestation shown is a test attestation.</span></div>
       <p class="mut">Winners share the Pay Address itself with the organizer off-chain;
-      the contract stores only <span class="mono">keccak256(payAddress)</span>. Shielded payout
-      execution lives in <span class="mono">anomapay.js</span> and fails soft until AnomaPay
-      backend access is granted — no funds move from this page.</p>
+      the contract stores only <span class="mono">keccak256(payAddress)</span>.
+      Your keyring is kept only in this tab's <span class="mono">sessionStorage</span>
+      (gone when the tab closes) so you can download a backup — treat that file
+      like a private key and never share it. Settlement code lives in
+      <span class="mono">anomapay.js</span> and fails soft until backend access
+      is granted — no funds move from this page.</p>
     </div>
 
     <div class="subbox" id="ownerBox" style="display:none">
@@ -274,5 +288,7 @@
 </main>
 <script src="wallet.js"></script>
 <script src="app.js"></script>
+<script src="anoma-identity.bundle.js"></script>
+<script src="identity.js"></script>
 </body>
 </html>
